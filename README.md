@@ -4,7 +4,7 @@ Google Antigravity Desktop のコード2370を、Android の標準 Terminal で�
 
 ## パッチを適用する
 
-Morphe Desktop 2.4.0 で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.1.0-beta.1) の MPP（またはソースからビルドした MPP） を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
+Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.1.0-beta.1) の MPP（またはソースからビルドした MPP） を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
 
 ```sh
 java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.1.0-beta.1.mpp -e "Connect to an existing Linux VM" -o agy-local.apk original.apkm
