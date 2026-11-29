@@ -21,8 +21,6 @@ adb install -r agy-local.apk
 adb shell am start -n com.google.android.apps.antigravity.morphe/com.google.android.apps.antigravity.MainActivity
 ```
 
-Android 版 Morphe Manager ではパッチソースにローカルの MPP を追加し、元の APKM を選んで `Connect to an existing Linux VM` を適用します。この MPP の適用を検証した環境は Morphe Desktop 2.4.0 です。
-
 ## 初回のVM設定
 
 Android 17（One UI 9）では、接続時にローカルネットワークへのアクセスを許可してください。拒否した場合はアプリの権限設定で許可し、接続画面の **Connect** を押してください。
