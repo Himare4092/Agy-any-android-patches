@@ -24,6 +24,9 @@ val galaxyPatch = patch(name = "Connect to an existing Linux VM",
         resourceXml("AndroidManifest.xml").use { xml ->
             require(xml.root.attribute("android:versionCode") == "2370")
             xml.root.setAttribute("package", clone)
+            xml.root.appendChild("uses-permission") {
+                setAttribute("android:name", "android.permission.ACCESS_LOCAL_NETWORK")
+            }
             val application = xml.elements("application").single()
             application.appendChild("activity") {
                 setAttribute("android:name", "agy.local.Connection")

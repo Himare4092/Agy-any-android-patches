@@ -23,6 +23,8 @@ public final class Connection extends Activity {
     private static final String MAIN = "com.google.android.apps.antigravity.MainActivity";
     private static final String SHARE = "agy.local.CHECK_DIRECTORY";
     private static final String FILES = "com.android.externalstorage.documents";
+    private static final String LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK";
+    private static final int REQUEST_LOCAL_NETWORK = 2;
     private static final ExecutorService worker = Executors.newSingleThreadExecutor();
     private static volatile Session session;
     private static volatile int localPort;
@@ -118,7 +120,22 @@ public final class Connection extends Activity {
 
     private void message(String value) { runOnUiThread(() -> status.setText(value)); }
 
+    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request != REQUEST_LOCAL_NETWORK) return;
+        if (results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            connect();
+        } else {
+            message("Allow local network access in Android app permissions, then tap Connect.");
+        }
+    }
+
     private void connect() {
+        if (android.os.Build.VERSION.SDK_INT >= 37
+                && checkSelfPermission(LOCAL_NETWORK) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {LOCAL_NETWORK}, REQUEST_LOCAL_NETWORK);
+            return;
+        }
         String address = host.getText().toString().trim();
         String number = sshPort.getText().toString().trim();
         String pin = fingerprint.getText().toString().trim();

@@ -4,10 +4,10 @@ Google Antigravity Desktop のコード2370を、Android の標準 Terminal で�
 
 ## パッチを適用する
 
-Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.1.0-beta.1) の MPP（またはソースからビルドした MPP） を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
+Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.1.0-beta.2) の MPP（またはソースからビルドした MPP） を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
 
 ```sh
-java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.1.0-beta.1.mpp -e "Connect to an existing Linux VM" -o agy-local.apk original.apkm
+java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.1.0-beta.2.mpp -e "Connect to an existing Linux VM" -o agy-local.apk original.apkm
 adb install -r agy-local.apk
 ```
 
@@ -17,7 +17,11 @@ adb install -r agy-local.apk
 adb shell am start -n com.google.android.apps.antigravity.morphe/com.google.android.apps.antigravity.MainActivity
 ```
 
+Android 版 Morphe Manager ではパッチソースにローカルの MPP を追加し、元の APKM を選んで `Connect to an existing Linux VM` を適用します。この MPP の適用を検証した環境は Morphe Desktop 2.4.0 です。
+
 ## 初回のVM設定
+
+Android 17（One UI 9）では、接続時にローカルネットワークへのアクセスを許可してください。拒否した場合はアプリの権限設定で許可し、接続画面の **Connect** を押してください。
 
 1. Android の標準 Terminal で Debian を起動します。ゲストのユーザー名が `droid` で、Android のダウンロードフォルダが `/mnt/shared/Download` に見えることを確認します。Android から到達できる SSH サーバーと、ループバックへの SSH 転送をサポートする構成が必要です。
 2. パッチ版の **Save SSH public key** を押し、ダウンロード配下の専用サブフォルダに保存します。ファイル選択画面が拡張子 `.txt` を付ける場合があります。秘密鍵はアプリ内に保持されます。
@@ -61,6 +65,8 @@ Windows は `gradlew.bat :patches:buildAndroid`。Python コマンド名が異�
 
 ## 実機検証
 
-Galaxy Tab SM-X730、Android 16、コード2370で、公式版との共存、端末固有鍵によるVM接続、Googleログイン、プロジェクト作成と再オープンを確認しました。選択フォルダの権限でLinux経由の編集・保存・読み戻しが成功しました。アプリの強制終了後にプロジェクトを再び開き、全ファイルアクセスを明示的に許可した状態では内蔵ツールによる読み取りと編集も実ファイルに反映されました。他機種・他バージョンは未検証です。
+Galaxy Tab SM-X730、Android 16、コード2370で、公式版との共存、端末固有鍵によるVM接続、Googleログイン、プロジェクト作成と再オープンを確認しました。選択フォルダの権限でLinux経由の編集・保存・読み戻しが成功しました。アプリの強制終了後にプロジェクトを再び開き、全ファイルアクセスを明示的に許可した状態では内蔵ツールによる読み取りと編集も実ファイルに反映されました。
+
+同じ SM-X730 を Android 17（One UI 9）に更新した後も、更新後の Debian で IP とホスト鍵を確認し、ローカルネットワーク権限を許可したパッチ版で SSH 接続、サービス起動、既存プロジェクトの再オープンを確認しました。他機種・他の Antigravity バージョンは未検証です。
 
 追加検証では、再起動後に内蔵ツールで複製したファイルの SHA-256 が元ファイルと一致しました。一方、Terminal 経由で再コピーした際は、VM の停止が観測され、コピー先が空のまま処理が完了しませんでした。VM の自動復旧には対応していません。この場合は Terminal で Debian を起動し直し、接続先 IP と SSH サーバーの稼働を確認してからパッチ版を開き直してください。中断した操作はコピー先の内容を確認してから再実行してください。
