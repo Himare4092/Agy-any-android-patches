@@ -23,7 +23,7 @@ adb shell am start -n com.google.android.apps.antigravity.morphe/com.google.andr
 
 ## 初回のVM設定
 
-Android 17（One UI 9）では、接続時にローカルネットワークへのアクセスを許可してください。拒否した場合はアプリの権限設定で許可し、接続画面の **Connect** を押してください。
+Android 17では、接続時にローカルネットワークへのアクセスを許可してください。拒否した場合はアプリの権限設定で許可し、接続画面の **Connect** を押してください。
 
 1. Android の標準 Terminal で Debian を起動します。ゲストのユーザー名が `droid` で、Android のダウンロードフォルダが `/mnt/shared/Download` に見えることを確認します。Android から到達できる SSH サーバーと、ループバックへの SSH 転送をサポートする構成が必要です。
 2. パッチ版の **Save SSH public key** を押し、ダウンロード配下の専用サブフォルダに保存します。ファイル選択画面が拡張子 `.txt` を付ける場合があります。秘密鍵はアプリ内に保持されます。
