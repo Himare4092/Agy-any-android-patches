@@ -1,33 +1,40 @@
 # Agy any Android patches
 
-Google Antigravity Desktop のコード2370を、Android の標準 Terminal で起動した Debian VM に接続するための Morphe パッチです。開発中です。対象は Android 16 以降の arm64-v8a、アプリ版 2026.11.03.1014295909 です。別パッケージ `com.google.android.apps.antigravity.morphe` としてインストールします。
+English | [日本語](README.ja.md)
+
+Morphe patches for Google Antigravity Desktop (version code `2370`, app version `2026.11.03.1014295909`, `arm64-v8a` on Android 16+). Currently under active development. The patched app is installed under a separate package name: `com.google.android.apps.antigravity.morphe`.
 
 [![Add to Morphe](https://img.shields.io/badge/Add%20to%20Morphe-51468B?style=for-the-badge)](https://morphe.software/add-source?github=Himare4092/Agy-any-android-patches)
 
-Android でボタンを開き、Morphe Manager の確認画面でこのパッチソースを追加してください。
+Open this button on Android to add this patch source in Morphe Manager.
 
-## パッチを適用する
+## Included Patches
 
-Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.1.0-beta.2) の MPP（またはソースからビルドした MPP） を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
+- **Connect to an existing Linux VM**: Connects Antigravity Desktop to a Debian VM started in Android's standard Terminal over SSH, allowing coexistence with the official app under `com.google.android.apps.antigravity.morphe`.
+- **Prioritize effort selection on touch**: Prevents tapping a model row from immediately selecting the model and closing the menu on touch/pen input when the model has reasoning effort options (`Low` / `Medium` / `High`), keeping the effort submenu open instead.
+
+## Applying the Patches
+
+In Morphe, select your own copy of the target APKM along with the MPP from [GitHub Releases](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.2.0-beta.1) (or an MPP built from source). This repository does not include the app itself, Google binaries, or signing keys. When updating an existing patched installation, make sure to sign with the same keystore.
 
 ```sh
-java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.1.0-beta.2.mpp -e "Connect to an existing Linux VM" -o agy-local.apk original.apkm
+java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.2.0-beta.1.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -o agy-local.apk original.apkm
 adb install -r agy-local.apk
 ```
 
-公式版とアイコン・名前が同じ場合、次のコマンドでパッチ版を起動できます。
+If the patched app shares the same icon and label as the official app, you can launch it directly with:
 
 ```sh
 adb shell am start -n com.google.android.apps.antigravity.morphe/com.google.android.apps.antigravity.MainActivity
 ```
 
-## 初回のVM設定
+## Initial VM Setup
 
-Android 17では、接続時にローカルネットワークへのアクセスを許可してください。拒否した場合はアプリの権限設定で許可し、接続画面の **Connect** を押してください。
+On Android 17, allow local network access when prompted on connection. If you denied it, grant the permission in the app's system settings and tap **Connect** on the connection screen.
 
-1. Android の標準 Terminal で Debian を起動します。ゲストのユーザー名が `droid` で、Android のダウンロードフォルダが `/mnt/shared/Download` に見えることを確認します。Android から到達できる SSH サーバーと、ループバックへの SSH 転送をサポートする構成が必要です。
-2. パッチ版の **Save SSH public key** を押し、ダウンロード配下の専用サブフォルダに保存します。ファイル選択画面が拡張子 `.txt` を付ける場合があります。秘密鍵はアプリ内に保持されます。
-3. Debian の Terminal で次を実行します。下記の `KEY` を実際に保存したファイルに合わせて変更します。登録前に、表示された公開鍵が自分で保存したものか確認してください。
+1. Start Debian in Android's standard Terminal. Verify that the guest username is `droid` and Android's Downloads folder is visible at `/mnt/shared/Download`. You need an SSH server reachable from Android that supports SSH forwarding to loopback.
+2. In the patched app, tap **Save SSH public key** and save it into a dedicated subfolder under Downloads (the system file picker may append `.txt` to the filename). The private key stays inside the app.
+3. Run the following in the Debian Terminal, adjusting `KEY` to the actual saved file path. Verify that the displayed fingerprint matches your exported public key before adding it:
 
 ```sh
 KEY='/mnt/shared/Download/AgySetup/antigravity-vm.pub.txt'
@@ -35,40 +42,40 @@ ssh-keygen -lf "$KEY"
 install -d -m 700 ~/.ssh
 touch ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
-# 標準の22番ポートを使う場合。既存の鍵を保持し、この公開鍵だけを追加する。
+# For the standard port 22: keep existing keys and append only this restricted public key.
 (printf '\nrestrict,pty,port-forwarding,permitopen="127.0.0.1:22" '; cat "$KEY"; printf '\n') >> ~/.ssh/authorized_keys
 hostname -I
 ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub
 ```
 
-4. アプリで VM のアドレス、SSH ポート、Terminal で確認した ECDSA P-256 ホスト鍵の `SHA256:…` を入力して **Connect** を押します。初版はユーザー名 `droid` を使用します。ポートを変更した場合は、鍵に指定する転送先ポートも合わせます。SSH 認証後は、アプリがホスト鍵を照合したセッション内にローカル転送を作り、元のネイティブ SSH クライアントを接続します。
-5. Antigravity のセットアップで、内部ストレージの **Download 配下のサブフォルダ**を選択します。アプリが一時ファイルを書き、VM から同じ値を読めることを検査します。作業フォルダにはプロジェクトやアプリ設定が保存されるため、他の利用者と共有するフォルダは避けてください。
-6. **Start Antigravity Service** を進め、Google の認証を端末で完了します。通常起動時には保存した設定で接続します。IP が変わった場合は接続画面で修正してください。ホスト鍵が変わった場合は、VM のコンソールで新しい指紋を確認してください。
+4. In the app, enter the VM's IP address, SSH port, and the ECDSA P-256 host key fingerprint (`SHA256:…`) checked in Terminal, then tap **Connect**. The current version uses the username `droid`. If you changed the SSH port, update the `permitopen` target port in `authorized_keys` to match. After SSH authentication, the app creates a local port forward over the host-key-verified session and connects the original native SSH client to it.
+5. During Antigravity setup, choose a **subfolder under Download** in internal storage. The app writes a temporary file and verifies that the VM can read the same value. Avoid folders shared with other users, as projects and app settings are stored in this workspace directory.
+6. Proceed with **Start Antigravity Service** and complete Google sign-in on the device. On subsequent launches, the app connects using the saved settings. If the VM's IP address changes, update it on the connection screen; if the host key changes, check the new fingerprint in the VM console.
 
-## ファイル操作の権限
+## File Access Permissions
 
-Terminal経由の編集には選択したフォルダの共有を使います。内蔵のファイルツールはAndroidの絶対パスを直接開くため、Galaxyの標準設定では `permission denied` が返る場合があります。Terminal経由で編集するか、必要に応じてAndroidの「全てのファイルへのアクセス」をパッチ版に許可してください。この許可は選択したフォルダ以外の共有ストレージにも及びます。標準のアプリ別設定画面は次のコマンドで開けます。
+Editing via Terminal uses the selected shared folder. Because built-in file tools open Android absolute paths directly, Galaxy devices may return `permission denied` under default settings. Either edit through Terminal or grant **All files access** to the patched app if needed (note that this grants access to shared storage outside the selected folder as well). You can open the app-specific settings screen with:
 
 ```sh
 adb shell am start -a android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION -d package:com.google.android.apps.antigravity.morphe
 ```
 
-SSHでのコマンド実行にはPTYが必要です。接続後に `pty-req failed` が出る場合は、登録した鍵のオプションを確認してください。VMからパッチ版へのアクセスを取り消すには、`~/.ssh/authorized_keys` から公開鍵が一致する行だけを削除します。
+SSH command execution requires a PTY. If you see `pty-req failed` after connecting, check the options on the registered key in `~/.ssh/authorized_keys`. To revoke access from the VM, remove only the matching public key line from `~/.ssh/authorized_keys`.
 
-## ソースからビルドする
+## Building from Source
 
-JDK 21、Python 3、Android SDK Platform 36、Build Tools 36.1.0 を用意し、`ANDROID_HOME` を SDK ディレクトリに設定します。Morphe の Gradle プラグインを GitHub Packages から取得する環境では、Gradle のユーザー設定に `gpr.user` と `gpr.key`（パッケージ読み取り権限）を設定します。
+Prepare JDK 21, Python 3, Android SDK Platform 36, and Build Tools 36.1.0, and set `ANDROID_HOME` to your SDK directory. In environments that fetch the Morphe Gradle plugin from GitHub Packages, configure `gpr.user` and `gpr.key` (with `read:packages` scope) in your Gradle user properties.
 
 ```sh
 ./gradlew :patches:buildAndroid
 ```
 
-Windows は `gradlew.bat :patches:buildAndroid`。Python コマンド名が異なる環境では `-PpythonExecutable=python3` を指定します。出力は `patches/build/libs/` の MPP です。ビルドは固定バージョンの JSch を取得して SHA-256 を検証します。ライセンス表示は [third-party/jsch](third-party/jsch/) にあります。
+On Windows, run `gradlew.bat :patches:buildAndroid`. If your Python executable has a different name, pass `-PpythonExecutable=python3`. The output MPP is written to `patches/build/libs/`. The build downloads a pinned version of JSch and verifies its SHA-256 checksum; third-party notices are in [third-party/jsch](third-party/jsch/).
 
-## 実機検証
+## Tested Devices & Notes
 
-Galaxy Tab SM-X730、Android 16、コード2370で、公式版との共存、端末固有鍵によるVM接続、Googleログイン、プロジェクト作成と再オープンを確認しました。選択フォルダの権限でLinux経由の編集・保存・読み戻しが成功しました。アプリの強制終了後にプロジェクトを再び開き、全ファイルアクセスを明示的に許可した状態では内蔵ツールによる読み取りと編集も実ファイルに反映されました。
+Verified on a Galaxy Tab SM-X730 (Android 16, version code `2370`): coexistence with the official app, VM connection using device-specific keys, Google sign-in, and project creation/reopening. Editing, saving, and reading back files via Linux worked with selected-folder permission, and reading/editing via built-in tools also updated actual files after force-closing and reopening the project with All files access explicitly granted.
 
-同じ SM-X730 を Android 17（One UI 9）に更新した後も、更新後の Debian で IP とホスト鍵を確認し、ローカルネットワーク権限を許可したパッチ版で SSH 接続、サービス起動、既存プロジェクトの再オープンを確認しました。他機種・他の Antigravity バージョンは未検証です。
+After updating the same SM-X730 to Android 17 (One UI 9), SSH connection, service startup, and reopening existing projects were verified with the updated Debian IP/host key and local network permission granted. Other devices and other Antigravity versions have not been tested.
 
-追加検証では、再起動後に内蔵ツールで複製したファイルの SHA-256 が元ファイルと一致しました。一方、Terminal 経由で再コピーした際は、VM の停止が観測され、コピー先が空のまま処理が完了しませんでした。VM の自動復旧には対応していません。この場合は Terminal で Debian を起動し直し、接続先 IP と SSH サーバーの稼働を確認してからパッチ版を開き直してください。中断した操作はコピー先の内容を確認してから再実行してください。
+In additional testing, a file duplicated with built-in tools after a reboot matched the original file's SHA-256, whereas re-copying via Terminal observed a VM stop that left the destination file empty. Automatic VM recovery is not supported: if the VM stops, restart Debian in Terminal, verify the IP address and SSH server status, reopen the patched app, and check the destination file contents before retrying interrupted operations.
