@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-29T04:28:08",
-  "version": "0.1.0-beta.2",
-  "description": "Android 17 / One UI 9 local network permission support for Antigravity 2370.",
-  "download_url": "https://github.com/Himare4092/Agy-any-android-patches/releases/download/v0.1.0-beta.2/patches-0.1.0-beta.2.mpp"
+  "created_at": "2026-11-29T12:22:00",
+  "version": "0.2.0-beta.1",
+  "description": "Add touch-friendly model effort selection patch (Prioritize effort selection on touch) for Antigravity 2370.",
+  "download_url": "https://github.com/Himare4092/Agy-any-android-patches/releases/download/v0.2.0-beta.1/patches-0.2.0-beta.1.mpp"
 }
