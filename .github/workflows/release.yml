@@ -68,8 +68,8 @@ jobs:
       - name: Build Morphe patches
         if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
         env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ secrets.GPR_USER || github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GPR_KEY || secrets.GITHUB_TOKEN }}
         run: |
           chmod +x gradlew
           ./gradlew :patches:buildAndroid
