@@ -2,6 +2,10 @@
 
 Google Antigravity Desktop のコード2370を、Android の標準 Terminal で起動した Debian VM に接続するための Morphe パッチです。開発中です。対象は Android 16 以降の arm64-v8a、アプリ版 2026.11.03.1014295909 です。別パッケージ `com.google.android.apps.antigravity.morphe` としてインストールします。
 
+[![Add to Morphe](https://img.shields.io/badge/Add%20to%20Morphe-51468B?style=for-the-badge)](https://morphe.software/add-source?github=Himare4092/Agy-any-android-patches)
+
+Android でボタンを開き、Morphe Manager の確認画面でこのパッチソースを追加してください。
+
 ## パッチを適用する
 
 Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.1.0-beta.2) の MPP（またはソースからビルドした MPP） を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
