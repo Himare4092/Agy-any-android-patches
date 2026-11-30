@@ -12,13 +12,14 @@ Android でボタンを開き、Morphe Manager の確認画面でこのパッチ
 
 - **Connect to an existing Linux VM**: Android の標準 Terminal で起動した Debian VM へ SSH 接続して利用できるようにし、公式版と共存可能な別パッケージ（`com.google.android.apps.antigravity.morphe`）としてインストールします。
 - **Prioritize effort selection on touch**: タッチ／ペン操作で推論エフォート選択（`Low` / `Medium` / `High`）を持つモデル行をタップした際、即座にモデル確定してメニューを閉じるのを抑止し、エフォート選択サブメニューを優先して開いたままにします。
+- **Enable developer mode and feature flags**: 設定画面に **Developer（開発者）** タブを表示し、未設定時／不足分のみカスタムフラグ（`cli-hosted-session`、`disable-mcp-app-frame-mounter`、`enable-workspace-scoped-jetski-extension`、`enterprise-disabled`、`project-4k` を除外）を自動で有効化します（手動変更やリセットは上書きしません）。
 
 ## パッチを適用する
 
-Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.2.0-beta.1) の MPP（またはソースからビルドした MPP）を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
+Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.3.0-beta.1) の MPP（またはソースからビルドした MPP）を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
 
 ```sh
-java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.2.0-beta.1.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -o agy-local.apk original.apkm
+java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.3.0-beta.1.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -o agy-local.apk original.apkm
 adb install -r agy-local.apk
 ```
 

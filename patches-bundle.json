@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-29T12:22:00",
-  "version": "0.2.0-beta.1",
-  "description": "Add touch-friendly model effort selection patch (Prioritize effort selection on touch) for Antigravity 2370.",
-  "download_url": "https://github.com/Himare4092/Agy-any-android-patches/releases/download/v0.2.0-beta.1/patches-0.2.0-beta.1.mpp"
+  "created_at": "2026-11-30T06:59:00",
+  "version": "0.3.0-beta.1",
+  "description": "Add developer mode and feature flag seeding patch (Enable developer mode and feature flags) for Antigravity 2370.",
+  "download_url": "https://github.com/Himare4092/Agy-any-android-patches/releases/download/v0.3.0-beta.1/patches-0.3.0-beta.1.mpp"
 }
