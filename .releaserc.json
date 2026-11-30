@@ -13,7 +13,7 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "python3 -c \"import json, pathlib, datetime; v='${nextRelease.version}'; pathlib.Path('gradle.properties').write_text(f'version={v}\\n'); b=json.loads(pathlib.Path('patches-bundle.json').read_text()); b['version']=v; b['created_at']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S'); b['download_url']=f'https://github.com/Himare4092/Agy-any-android-patches/releases/download/v{v}/patches-{v}.mpp'; pathlib.Path('patches-bundle.json').write_text(json.dumps(b, indent=2)+'\\n')\" && chmod +x gradlew && ./gradlew :patches:buildAndroid -Pgpr.user=\"$GPR_USER\" -Pgpr.key=\"$GPR_KEY\""
+        "prepareCmd": "python3 tools/update_release_metadata.py \"${nextRelease.version}\" && chmod +x gradlew && ./gradlew :patches:buildAndroid -Pgpr.user=\"$GPR_USER\" -Pgpr.key=\"$GPR_KEY\""
       }
     ],
     [
