@@ -1,0 +1,12 @@
+Third-party translation dictionaries used in patches/src/main/resources/i18n/:
+
+1. antigravity-ja (Japanese dictionary)
+   Used as the primary Japanese translation source.
+
+2. antigravity2-cn (Simplified & Traditional Chinese dictionaries)
+   Repository: https://github.com/qqxpee/antigravity2-cn
+   License: MIT License
+
+3. antigravity-langpack (Korean dictionary and fallback entries for ja/zh-CN/zh-TW)
+   Repository: https://github.com/CHANPAJN/antigravity-langpack
+   License: GNU General Public License v3.0 (GPL-3.0)

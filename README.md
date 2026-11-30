@@ -13,13 +13,14 @@ Open this button on Android to add this patch source in Morphe Manager.
 - **Connect to an existing Linux VM**: Connects Antigravity Desktop to a Debian VM started in Android's standard Terminal over SSH, allowing coexistence with the official app under `com.google.android.apps.antigravity.morphe`.
 - **Prioritize effort selection on touch**: Prevents tapping a model row from immediately selecting the model and closing the menu on touch/pen input when the model has reasoning effort options (`Low` / `Medium` / `High`), keeping the effort submenu open instead.
 - **Enable developer mode and feature flags**: Shows the **Developer** settings tab and seeds feature flags on first run (excluding `cli-hosted-session`, `disable-mcp-app-frame-mounter`, `enable-workspace-scoped-jetski-extension`, `enterprise-disabled`, and `project-4k`) without overwriting manual changes or resets.
+- **Change app language**: Translates the Antigravity UI into Japanese (`ja`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), or Korean (`ko`) via the `App language` (`language`) patch option.
 
 ## Applying the Patches
 
-In Morphe, select your own copy of the target APKM along with the MPP from [GitHub Releases](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.3.0-beta.1) (or an MPP built from source). This repository does not include the app itself, Google binaries, or signing keys. When updating an existing patched installation, make sure to sign with the same keystore.
+In Morphe, select your own copy of the target APKM along with the MPP from [GitHub Releases](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v0.4.0-beta.1) (or an MPP built from source). This repository does not include the app itself, Google binaries, or signing keys. When updating an existing patched installation, make sure to sign with the same keystore.
 
 ```sh
-java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.3.0-beta.1.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -o agy-local.apk original.apkm
+java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-0.4.0-beta.1.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -e "Change app language" -Olanguage=ja -o agy-local.apk original.apkm
 adb install -r agy-local.apk
 ```
 
