@@ -10,10 +10,26 @@ Open this button on Android to add this patch source in Morphe Manager.
 
 ## Included Patches
 
-- **Connect to an existing Linux VM**: Connects Antigravity Desktop to a Debian VM started in Android's standard Terminal over SSH, allowing coexistence with the official app under `com.google.android.apps.antigravity.morphe`.
-- **Prioritize effort selection on touch**: Prevents tapping a model row from immediately selecting the model and closing the menu on touch/pen input when the model has reasoning effort options (`Low` / `Medium` / `High`), keeping the effort submenu open instead.
-- **Enable developer mode and feature flags**: Shows the **Developer** settings tab and seeds feature flags on first run (excluding `cli-hosted-session`, `disable-mcp-app-frame-mounter`, `enable-workspace-scoped-jetski-extension`, `enterprise-disabled`, and `project-4k`) without overwriting manual changes or resets.
-- **Change app language**: Translates the Antigravity UI into Japanese (`ja`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), or Korean (`ko`) via the `App language` (`language`) patch option.
+<!-- PATCHES_START EXPANDED -->
+> **[v1.0.0-beta.1](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;1 patches total
+<details open>
+<summary>📦 Antigravity Desktop&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**Package name:** `com.google.android.apps.antigravity`
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Change app language](#Change-app-language) | Translate the in-app UI into Japanese, Chinese, or Korean. | •ja (Japanese)<br>•zh-CN (Chinese/简体中文)<br>•zh-TW (Chinese/繁體中文)<br>•ko (Korean) |
+| [Connect to an existing Linux VM](#Connect-to-an-existing-Linux-VM) | Establish a verified SSH connection to the user's Android Linux VM. |  |
+| [Enable developer mode and feature flags](#Enable-developer-mode-and-feature-flags) | Add "Developer options" to the settings menu, and enable all feature flags—excluding those that would negatively impact the user. |  |
+| [Prioritize effort selection on touch](#Prioritize-effort-selection-on-touch) | When an AI model is clicked, the "Effort" submenu is displayed as a priority, rather than immediately selecting the model itself. |  |
+
+</details>
+
+<!-- PATCHES_END -->
+
+---
+
 
 ## Applying the Patches
 
