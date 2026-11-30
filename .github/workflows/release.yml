@@ -1,20 +1,15 @@
-name: Build and Release Patches
+name: Semantic Release
 
 on:
   push:
     branches:
       - main
-    paths:
-      - "patches/**"
-      - "extension/**"
-      - "tools/**"
-      - "gradle.properties"
-      - "patches-bundle.json"
-      - ".github/workflows/release.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
   packages: read
 
 jobs:
@@ -23,80 +18,37 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Read version from gradle.properties
-        id: meta
-        run: |
-          VERSION=$(grep '^version=' gradle.properties | cut -d'=' -f2 | tr -d '\r\n')
-          if [ -z "$VERSION" ]; then
-            echo "Could not read version from gradle.properties" >&2
-            exit 1
-          fi
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Check if release already exists
-        id: check
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if gh release view "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Set up JDK 21
-        if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Python 3
-        if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install Android SDK Platform 36 and Build Tools 36.1.0
-        if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0" >/dev/null
 
-      - name: Build Morphe patches
-        if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
+      - name: Run semantic-release
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPR_USER: ${{ secrets.GPR_USER || github.actor }}
+          GPR_KEY: ${{ secrets.GPR_KEY || secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ secrets.GPR_USER || github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GPR_KEY || secrets.GITHUB_TOKEN }}
         run: |
-          chmod +x gradlew
-          ./gradlew :patches:buildAndroid
-
-      - name: Create or update GitHub Release
-        if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG="${{ steps.meta.outputs.tag }}"
-          VERSION="${{ steps.meta.outputs.version }}"
-          MPP="patches/build/libs/patches-${VERSION}.mpp"
-          if [ ! -f "$MPP" ]; then
-            echo "Expected artifact not found: $MPP" >&2
-            exit 1
-          fi
-
-          PRERELEASE_FLAG=""
-          if [[ "$VERSION" == *-* ]]; then
-            PRERELEASE_FLAG="--prerelease"
-          fi
-
-          if [ "${{ steps.check.outputs.exists }}" == "true" ]; then
-            gh release upload "$TAG" "$MPP" --clobber
-          else
-            gh release create "$TAG" "$MPP" \
-              --title "$TAG" \
-              --generate-notes \
-              $PRERELEASE_FLAG
-          fi
+          npm install --no-save semantic-release @semantic-release/changelog @semantic-release/exec @semantic-release/git
+          npx semantic-release

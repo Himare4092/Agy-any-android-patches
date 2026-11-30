@@ -1,0 +1,37 @@
+{
+  "branches": [
+    "main"
+  ],
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    "@semantic-release/changelog",
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "python3 -c \"import json, pathlib, datetime; v='${nextRelease.version}'; pathlib.Path('gradle.properties').write_text(f'version={v}\\n'); b=json.loads(pathlib.Path('patches-bundle.json').read_text()); b['version']=v; b['created_at']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S'); b['download_url']=f'https://github.com/Himare4092/Agy-any-android-patches/releases/download/v{v}/patches-{v}.mpp'; pathlib.Path('patches-bundle.json').write_text(json.dumps(b, indent=2)+'\\n')\" && chmod +x gradlew && ./gradlew :patches:buildAndroid"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "assets": [
+          {
+            "path": "patches/build/libs/patches-*.mpp"
+          }
+        ]
+      }
+    ],
+    [
+      "@semantic-release/git",
+      {
+        "assets": [
+          "CHANGELOG.md",
+          "gradle.properties",
+          "patches-bundle.json"
+        ],
+        "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+      }
+    ]
+  ]
+}
