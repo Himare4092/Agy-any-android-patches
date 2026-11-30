@@ -13,7 +13,7 @@ Open this button on Android to add this patch source in Morphe Manager.
 <!-- PATCHES_START EXPANDED -->
 > **[v1.0.0-beta.1](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;1 patches total
 <details open>
-<summary>📦 Antigravity Desktop&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 Antigravity Desktop&nbsp;&nbsp;•&nbsp;&nbsp;4 patch</summary>
 <br>
 
 **Package name:** `com.google.android.apps.antigravity`
