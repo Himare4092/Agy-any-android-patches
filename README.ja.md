@@ -10,10 +10,27 @@ Android でボタンを開き、Morphe Manager の確認画面でこのパッチ
 
 ## 含まれるパッチ
 
-- **Connect to an existing Linux VM**: Android の標準 Terminal で起動した Debian VM へ SSH 接続して利用できるようにし、公式版と共存可能な別パッケージ（`com.google.android.apps.antigravity.morphe`）としてインストールします。
-- **Prioritize effort selection on touch**: タッチ／ペン操作で推論エフォート選択（`Low` / `Medium` / `High`）を持つモデル行をタップした際、即座にモデル確定してメニューを閉じるのを抑止し、エフォート選択サブメニューを優先して開いたままにします。
-- **Enable developer mode and feature flags**: 設定画面に **Developer（開発者）** タブを表示し、未設定時／不足分のみカスタムフラグ（`cli-hosted-session`、`disable-mcp-app-frame-mounter`、`enable-workspace-scoped-jetski-extension`、`enterprise-disabled`、`project-4k` を除外）を自動で有効化します（手動変更やリセットは上書きしません）。
-- **Change app language**: パッチオプション **`App language`（`language`）** から、アプリ内 UI の言語を日本語（`ja`）、簡体字中国語（`zh-CN`）、繁体字中国語（`zh-TW`）、韓国語（`ko`）へ切り替えます。
+<!-- PATCHES_START EXPANDED -->
+> **[v1.0.0-beta.1](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;4 patches total
+<details open>
+<summary>📦 Antigravity Desktop&nbsp;&nbsp;•&nbsp;&nbsp;4 patch</summary>
+<br>
+
+**Package name:** `com.google.android.apps.antigravity`
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Change app language](#Change-app-language) | Translate the in-app UI into Japanese, Chinese, or Korean.If the patch is not applied, the language will remain English. | •ja (Japanese)<br>•zh-CN (Chinese/简体中文)<br>•zh-TW (Chinese/繁體中文)<br>•ko (Korean) |
+| [Connect to an existing Linux VM](#Connect-to-an-existing-Linux-VM) | Establish a verified SSH connection to the user's Android Linux VM. |  |
+| [Enable developer mode and feature flags](#Enable-developer-mode-and-feature-flags) | Add "Developer options" to the settings menu, and enable all feature flags—excluding those that would negatively impact the user. |  |
+| [Prioritize effort selection on touch](#Prioritize-effort-selection-on-touch) | When an AI model is clicked, the "Effort" submenu is displayed as a priority, rather than immediately selecting the model itself. |  |
+
+</details>
+
+<!-- PATCHES_END -->
+
+---
+
+
 
 ## パッチを適用する
 
