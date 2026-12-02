@@ -19,10 +19,10 @@ Android でボタンを開き、Morphe Manager の確認画面でこのパッチ
 **Package name:** `com.google.android.apps.antigravity`
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Change app language](#Change-app-language) | Translate the in-app UI into Japanese, Chinese, or Korean.If the patch is not applied, the language will remain English. | •ja (Japanese)<br>•zh-CN (Chinese/简体中文)<br>•zh-TW (Chinese/繁體中文)<br>•ko (Korean) |
-| [Connect to an existing Linux VM](#Connect-to-an-existing-Linux-VM) | Establish a verified SSH connection to the user's Android Linux VM. |  |
-| [Enable developer mode and feature flags](#Enable-developer-mode-and-feature-flags) | Add "Developer options" to the settings menu, and enable all feature flags—excluding those that would negatively impact the user. |  |
-| [Prioritize effort selection on touch](#Prioritize-effort-selection-on-touch) | When an AI model is clicked, the "Effort" submenu is displayed as a priority, rather than immediately selecting the model itself. |  |
+| [Change app language](#Change-app-language) | アプリ内UIを日本語、中国語、または韓国語に翻訳します。パッチを適応しない場合、英語のままになります。 | •ja (日本語)<br>•zh-CN (简体中文)<br>•zh-TW (繁体中文)<br>•ko (한국어) |
+| [Connect to an existing Linux VM](#Connect-to-an-existing-Linux-VM) | ユーザーのAndroid Linux VMに対して、検証済みのSSH接続を確立する。 |  |
+| [Enable developer mode and feature flags](#Enable-developer-mode-and-feature-flags) | 設定メニューに「開発者向けオプション」を追加し、ユーザーに悪影響を及ぼす可能性のあるものを除き、すべての機能フラグを有効にしてください。 |  |
+| [Prioritize effort selection on touch](#Prioritize-effort-selection-on-touch) | AIモデルをクリックすると、そのモデルが即座に選択されるのではなく、「Effort」サブメニューが優先的に表示されます。 |  |
 
 </details>
 
