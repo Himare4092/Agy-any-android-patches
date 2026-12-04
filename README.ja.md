@@ -34,10 +34,10 @@ Android でボタンを開き、Morphe Manager の確認画面でこのパッチ
 
 ## パッチを適用する
 
-Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.2) の MPP（またはソースからビルドした MPP）を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
+Morphe で、自分で入手した対象版の APKM と、[GitHub Release](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.3) の MPP（またはソースからビルドした MPP）を指定します。アプリ本体、Google のバイナリ、署名鍵は同梱しません。更新時は同じ署名鍵を使用してください。
 
 ```sh
-java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-1.0.0-beta.2.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -e "Change app language" -Olanguage=ja -o agy-local.apk original.apkm
+java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-1.0.0-beta.3.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -e "Change app language" -Olanguage=ja -o agy-local.apk original.apkm
 adb install -r agy-local.apk
 ```
 
