@@ -1,3 +1,10 @@
+# [1.0.0-beta.3](https://github.com/Himare4092/Agy-any-android-patches/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* set __APP_CONFIG__.devMode so Developer settings tab appears on 2472 ([ead710c](https://github.com/Himare4092/Agy-any-android-patches/commit/ead710ccb981bd446782e1ab9722cd7eac448d9f))
+
 # [1.0.0-beta.2](https://github.com/Himare4092/Agy-any-android-patches/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-12-04)
 
 
