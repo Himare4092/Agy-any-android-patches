@@ -18,11 +18,11 @@ private const val clone = "$original.morphe"
 val galaxyPatch = patch(name = "Connect to an existing Linux VM",
     description = "Open a verified SSH connection to the user's Android Linux VM.") {
     compatibleWith(Compatibility(name = "Antigravity Desktop", packageName = original,
-        apkFileType = ApkFileType.APKM, targets = listOf(AppTarget(version = "2026.11.03.1014295909"))))
+        apkFileType = ApkFileType.APKM, targets = listOf(AppTarget(version = "2026.11.30.1034257917"))))
     extendWith("extensions/galaxy.mpe")
     execute {
         resourceXml("AndroidManifest.xml").use { xml ->
-            require(xml.root.attribute("android:versionCode") == "2370")
+            require(xml.root.attribute("android:versionCode") == "2472")
             xml.root.setAttribute("package", clone)
             xml.root.appendChild("uses-permission") {
                 setAttribute("android:name", "android.permission.ACCESS_LOCAL_NETWORK")
@@ -72,41 +72,41 @@ val galaxyPatch = patch(name = "Connect to an existing Linux VM",
             nop
         """)
         }
-        Fingerprint(definingClass = "Ldcu;", name = "d").method.addInstructions(0, """
+        Fingerprint(definingClass = "Lddc;", name = "d").method.addInstructions(0, """
             invoke-static {}, $bridge->observer()Ljava/lang/AutoCloseable;
             move-result-object v0
             return-object v0
         """)
-        Fingerprint(definingClass = "Ldcu;", name = "c").method.addInstructions(0, "return-void")
-        Fingerprint(definingClass = "Ldcu;", name = "a").method.addInstructions(0, """
-            iget-object v0, p0, Ldcu;->b:Landroid/content/Context;
+        Fingerprint(definingClass = "Lddc;", name = "c").method.addInstructions(0, "return-void")
+        Fingerprint(definingClass = "Lddc;", name = "a").method.addInstructions(0, """
+            iget-object v0, p0, Lddc;->b:Landroid/content/Context;
             invoke-static {v0,p1}, $bridge->share(Landroid/content/Context;Landroid/net/Uri;)Landroid/content/Intent;
             move-result-object v0
             return-object v0
         """)
-        // dmd checks the accepted local peer's UID before dispatch; serve also verifies it.
-        Fingerprint(definingClass = "Ldmc;", name = "b").method.addInstructions(0, """
+        // Peer UID is verified before dispatch; serve also verifies it.
+        Fingerprint(definingClass = "Ldtb;", name = "b").method.addInstructions(0, """
             move-object/from16 v0, p0
-            iget-object v1, v0, Ldmc;->c:Ldme;
-            iget-object v1, v1, Ldme;->c:Landroid/content/Context;
-            iget-object v2, v0, Ldmc;->d:Landroid/net/LocalSocket;
+            iget-object v1, v0, Ldtb;->c:Ldtd;
+            iget-object v1, v1, Ldtd;->d:Landroid/content/Context;
+            iget-object v2, v0, Ldtb;->d:Landroid/net/LocalSocket;
             invoke-static {v1, v2}, $bridge->serve(Landroid/content/Context;Landroid/net/LocalSocket;)V
-            sget-object v0, Lfyz;->a:Lfyz;
+            sget-object v0, Lggy;->a:Lggy;
             return-object v0
         """)
         // Enter the original retrying SSH handshake using the authenticated loopback tunnel.
-        Fingerprint(definingClass = "Ldme;", name = "m").method.addInstructions(0, """
+        Fingerprint(definingClass = "Ldtd;", name = "m").method.addInstructions(0, """
             move-object/from16 v0, p0
             invoke-static {}, $bridge->port()I
             move-result v1
-            iget-object v2, v0, Ldme;->o:Lgml;
+            iget-object v2, v0, Ldtd;->h:Lgtt;
             sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-            invoke-virtual {v2, v3}, Lgml;->d(Ljava/lang/Object;)V
-            iput v1, v0, Ldme;->h:I
+            invoke-interface {v2, v3}, Lgtt;->e(Ljava/lang/Object;)V
+            iput v1, v0, Ldtd;->k:I
             move-object/from16 v2, p2
             const/4 v3, 0x2
             move-object/from16 v4, p3
-            invoke-virtual/range {v0 .. v4}, Ldme;->l(I[BILgaq;)Ljava/lang/Object;
+            invoke-virtual/range {v0 .. v4}, Ldtd;->l(I[BILgis;)Ljava/lang/Object;
             move-result-object v0
             return-object v0
         """)

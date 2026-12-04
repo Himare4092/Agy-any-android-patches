@@ -100,7 +100,12 @@ public final class Connection extends Activity {
     }
 
     private static File privateKey(Context context) throws Exception {
-        Class<?> keys = Class.forName("dld");
+        Class<?> keys;
+        try {
+            keys = Class.forName("drx");
+        } catch (ClassNotFoundException ignored) {
+            keys = Class.forName("dld");
+        }
         keys.getMethod("a", Context.class).invoke(keys.getField("a").get(null), context);
         return new File(context.getFilesDir(), "vm_ssh_id_rsa");
     }

@@ -21,7 +21,7 @@ val appLanguagePatch = patch(
             name = "Antigravity Desktop",
             packageName = original,
             apkFileType = ApkFileType.APKM,
-            targets = listOf(AppTarget(version = "2026.11.03.1014295909"))
+            targets = listOf(AppTarget(version = "2026.11.30.1034257917"))
         )
     )
     extendWith("extensions/galaxy.mpe")
@@ -53,6 +53,6 @@ val appLanguagePatch = patch(
             }
         }
         val hook = "invoke-static {p1, p2}, $appLanguageHelper->install(Landroid/webkit/WebView;Ljava/lang/String;)V"
-        Fingerprint(definingClass = "Ldhu;", name = "onPageFinished").method.addInstructions(0, hook)
+        Fingerprint(definingClass = "Ldlr;", name = "onPageFinished").method.addInstructions(0, hook)
     }
 }

@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-Morphe patches for Google Antigravity Desktop (version code `2370`, app version `2026.11.03.1014295909`, `arm64-v8a` on Android 16+). Currently under active development. The patched app is installed under a separate package name: `com.google.android.apps.antigravity.morphe`.
+Morphe patches for Google Antigravity Desktop (version code `2472`, app version `2026.11.30.1034257917`, `arm64-v8a` on Android 16+). Currently under active development. The patched app is installed under a separate package name: `com.google.android.apps.antigravity.morphe`.
 
 [![Add to Morphe](https://img.shields.io/badge/Add%20to%20Morphe-51468B?style=for-the-badge)](https://morphe.software/add-source?github=Himare4092/Agy-any-android-patches)
 
@@ -33,10 +33,10 @@ Open this button on Android to add this patch source in Morphe Manager.
 
 ## Applying the Patches
 
-In Morphe, select your own copy of the target APKM along with the MPP from [GitHub Releases](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.1) (or an MPP built from source). This repository does not include the app itself, Google binaries, or signing keys. When updating an existing patched installation, make sure to sign with the same keystore.
+In Morphe, select your own copy of the target APKM along with the MPP from [GitHub Releases](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.2) (or an MPP built from source). This repository does not include the app itself, Google binaries, or signing keys. When updating an existing patched installation, make sure to sign with the same keystore.
 
 ```sh
-java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-1.0.0-beta.1.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -e "Change app language" -Olanguage=ja -o agy-local.apk original.apkm
+java -jar morphe-desktop-2.4.0-all.jar patch --exclusive -p patches-1.0.0-beta.2.mpp -e "Connect to an existing Linux VM" -e "Prioritize effort selection on touch" -e "Enable developer mode and feature flags" -e "Change app language" -Olanguage=ja -o agy-local.apk original.apkm
 adb install -r agy-local.apk
 ```
 
