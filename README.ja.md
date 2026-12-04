@@ -11,7 +11,7 @@ Android でボタンを開き、Morphe Manager の確認画面でこのパッチ
 ## 含まれるパッチ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0-beta.2](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;4 patches total
+> **[v1.0.0-beta.3](https://github.com/Himare4092/Agy-any-android-patches/releases/tag/v1.0.0-beta.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;4 patches total
 <details open>
 <summary>📦 Antigravity Desktop&nbsp;&nbsp;•&nbsp;&nbsp;4 patch</summary>
 <br>
